@@ -29,12 +29,9 @@ Para migrar, exija `gouveatech/brazilian-data`, remova `gouveatech/brazil`, troq
 `GouveaTech\BrazilianData` e `BrazilException` por `BrazilianDataException`. Nada mais mudou;
 veja o [changelog](CHANGELOG.md).
 
-Os dois cadastros do Packagist leem o mesmo repositório, então cada um lista as duas tags:
-`gouveatech/brazil` está marcado como abandonado e também oferece a 0.2.0, e
-`gouveatech/brazilian-data` também oferece a 0.1.0. Escolha o nome junto com a versão:
-`gouveatech/brazilian-data:^0.2` para a API atual, ou `gouveatech/brazil:^0.1` para manter o código
-da 0.1.0 e o namespace `GouveaTech\Brazil`. Um `composer require gouveatech/brazil` sem versão
-resolve a 0.2.0, que já usa `GouveaTech\BrazilianData`.
+O cadastro `gouveatech/brazil` foi removido do Packagist e não pode mais ser instalado.
+O Packagist ainda lista a 0.1.0 em `gouveatech/brazilian-data`, mas essa tag entrega o namespace
+antigo `GouveaTech\Brazil`, então exija `^0.2`.
 
 ## Início rápido
 

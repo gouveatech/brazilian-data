@@ -15,7 +15,8 @@ are unchanged.
 - **Breaking:** the namespace is now `GouveaTech\BrazilianData` (was `GouveaTech\Brazil`).
 - **Breaking:** the exception interface `BrazilException` is now `BrazilianDataException`.
 - The repository moved to https://github.com/gouveatech/brazilian-data; the old address
-  redirects. Tag `v0.1.0` is kept and still installs `gouveatech/brazil`.
+  redirects. Tag `v0.1.0` is kept. The `gouveatech/brazil` entry was later removed from
+  Packagist.
 
 ### Migration
 

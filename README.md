@@ -29,11 +29,9 @@ Until version 0.1.0 the package was published as `gouveatech/brazil`, with the n
 replace the namespace with `GouveaTech\BrazilianData` and `BrazilException` with
 `BrazilianDataException`. Nothing else changed; see the [changelog](CHANGELOG.md).
 
-Both Packagist entries read the same repository, so each lists both tags: `gouveatech/brazil` is
-marked abandoned and also offers 0.2.0, and `gouveatech/brazilian-data` also offers 0.1.0. Pick the
-name and the version together: `gouveatech/brazilian-data:^0.2` for the current API, or
-`gouveatech/brazil:^0.1` to keep the 0.1.0 code and the `GouveaTech\Brazil` namespace. A plain
-`composer require gouveatech/brazil` resolves 0.2.0, which already uses `GouveaTech\BrazilianData`.
+The `gouveatech/brazil` entry has been removed from Packagist and can no longer be installed.
+Packagist still lists 0.1.0 under `gouveatech/brazilian-data`, but that tag ships the old
+`GouveaTech\Brazil` namespace, so require `^0.2`.
 
 ## Quick start
 
