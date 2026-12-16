@@ -1,18 +1,18 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil;
+namespace GouveaTech\BrazilianData;
 
-use GouveaTech\Brazil\Exception\InvalidPhoneException;
-use GouveaTech\Brazil\Internal\AreaCodes;
-use GouveaTech\Brazil\Internal\Input;
+use GouveaTech\BrazilianData\Exception\InvalidPhoneException;
+use GouveaTech\BrazilianData\Internal\AreaCodes;
+use GouveaTech\BrazilianData\Internal\Input;
 
 /**
  * Brazilian landline and mobile numbers with area code, following Anatel's numbering rules.

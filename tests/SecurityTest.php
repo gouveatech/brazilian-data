@@ -1,23 +1,23 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Tests;
+namespace GouveaTech\BrazilianData\Tests;
 
-use GouveaTech\Brazil\Cep;
-use GouveaTech\Brazil\Cnpj;
-use GouveaTech\Brazil\Cpf;
-use GouveaTech\Brazil\Exception\InvalidValueException;
-use GouveaTech\Brazil\Phone;
-use GouveaTech\Brazil\PixKey;
-use GouveaTech\Brazil\Reason;
-use GouveaTech\Brazil\ValidationResult;
+use GouveaTech\BrazilianData\Cep;
+use GouveaTech\BrazilianData\Cnpj;
+use GouveaTech\BrazilianData\Cpf;
+use GouveaTech\BrazilianData\Exception\InvalidValueException;
+use GouveaTech\BrazilianData\Phone;
+use GouveaTech\BrazilianData\PixKey;
+use GouveaTech\BrazilianData\Reason;
+use GouveaTech\BrazilianData\ValidationResult;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -116,7 +116,7 @@ final class SecurityTest extends TestCase
         foreach (Reason::cases() as $reason) {
             self::assertDoesNotMatchRegularExpression('/%|\{|\d{3}/', $reason->message());
             self::assertNotSame('', $reason->message());
-            self::assertInstanceOf(\GouveaTech\Brazil\ErrorKind::class, $reason->kind());
+            self::assertInstanceOf(\GouveaTech\BrazilianData\ErrorKind::class, $reason->kind());
         }
     }
 
@@ -126,7 +126,7 @@ final class SecurityTest extends TestCase
         try {
             // Turkish dotless/dotted i and German locales; ignored when not installed.
             setlocale(LC_ALL, 'tr_TR.UTF-8', 'tr_TR', 'Turkish_Turkey.1254', 'Turkish', 'de_DE.UTF-8', 'de_DE', 'German');
-            $digits = \GouveaTech\Brazil\Internal\Modulo11::digits('IIIIIIIIIIII', 9);
+            $digits = \GouveaTech\BrazilianData\Internal\Modulo11::digits('IIIIIIIIIIII', 9);
             self::assertSame('IIIIIIIIIIII' . $digits, Cnpj::normalize('iiiiiiiiiiii' . $digits, true));
             self::assertSame('pix.info@example.com', PixKey::normalize('PIX.INFO@EXAMPLE.COM'));
             self::assertSame('+5519999998888', Phone::normalize('(19) 99999-8888'));
@@ -142,7 +142,7 @@ final class SecurityTest extends TestCase
             if ($reflection->isInterface() || $reflection->isEnum()) {
                 continue;
             }
-            self::assertTrue($reflection->isFinal() || $reflection->isAbstract() || $class === \GouveaTech\Brazil\Exception\InvalidPixKeyException::class, $class . ' must be final');
+            self::assertTrue($reflection->isFinal() || $reflection->isAbstract() || $class === \GouveaTech\BrazilianData\Exception\InvalidPixKeyException::class, $class . ' must be final');
             foreach ($reflection->getProperties() as $property) {
                 if ($property->getDeclaringClass()->getName() !== $class) {
                     continue;
@@ -225,7 +225,7 @@ final class SecurityTest extends TestCase
         $classes = [];
         foreach (self::sourceFiles() as $file) {
             $relative = substr($file, strlen($root) + 1, -4);
-            $class = 'GouveaTech\\Brazil\\' . str_replace(['/', '\\'], '\\', $relative);
+            $class = 'GouveaTech\\BrazilianData\\' . str_replace(['/', '\\'], '\\', $relative);
             self::assertTrue(class_exists($class) || interface_exists($class) || enum_exists($class), $class);
             $classes[] = $class;
         }

@@ -1,19 +1,19 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Tests;
+namespace GouveaTech\BrazilianData\Tests;
 
-use GouveaTech\Brazil\Cpf;
-use GouveaTech\Brazil\Exception\BrazilException;
-use GouveaTech\Brazil\Exception\InvalidCpfException;
-use GouveaTech\Brazil\Reason;
+use GouveaTech\BrazilianData\Cpf;
+use GouveaTech\BrazilianData\Exception\BrazilianDataException;
+use GouveaTech\BrazilianData\Exception\InvalidCpfException;
+use GouveaTech\BrazilianData\Reason;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -110,7 +110,7 @@ final class CpfTest extends TestCase
             self::fail('No exception.');
         } catch (InvalidCpfException $e) {
             self::assertSame($reason, $e->reason());
-            self::assertInstanceOf(BrazilException::class, $e);
+            self::assertInstanceOf(BrazilianDataException::class, $e);
             self::assertInstanceOf(\InvalidArgumentException::class, $e);
             self::assertStringStartsWith('Invalid CPF: ', $e->getMessage());
         }

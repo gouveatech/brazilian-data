@@ -1,21 +1,21 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Tests;
+namespace GouveaTech\BrazilianData\Tests;
 
-use GouveaTech\Brazil\Exception\AmbiguousPixKeyException;
-use GouveaTech\Brazil\Exception\BrazilException;
-use GouveaTech\Brazil\Exception\InvalidPixKeyException;
-use GouveaTech\Brazil\PixKey;
-use GouveaTech\Brazil\PixKeyType;
-use GouveaTech\Brazil\Reason;
+use GouveaTech\BrazilianData\Exception\AmbiguousPixKeyException;
+use GouveaTech\BrazilianData\Exception\BrazilianDataException;
+use GouveaTech\BrazilianData\Exception\InvalidPixKeyException;
+use GouveaTech\BrazilianData\PixKey;
+use GouveaTech\BrazilianData\PixKeyType;
+use GouveaTech\BrazilianData\Reason;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -193,7 +193,7 @@ final class PixKeyTest extends TestCase
         } catch (InvalidPixKeyException $e) {
             self::assertNotInstanceOf(AmbiguousPixKeyException::class, $e);
             self::assertSame($reason, $e->reason());
-            self::assertInstanceOf(BrazilException::class, $e);
+            self::assertInstanceOf(BrazilianDataException::class, $e);
             self::assertStringStartsWith('Invalid Pix key: ', $e->getMessage());
         }
     }

@@ -1,7 +1,7 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  *
@@ -15,10 +15,10 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use GouveaTech\Brazil\Exception\AmbiguousPixKeyException;
-use GouveaTech\Brazil\Exception\InvalidPixKeyException;
-use GouveaTech\Brazil\PixKey;
-use GouveaTech\Brazil\PixKeyType;
+use GouveaTech\BrazilianData\Exception\AmbiguousPixKeyException;
+use GouveaTech\BrazilianData\Exception\InvalidPixKeyException;
+use GouveaTech\BrazilianData\PixKey;
+use GouveaTech\BrazilianData\PixKeyType;
 
 $typed = ['123.456.789-09', '12ABC34501DE35', 'Pagamentos@Example.COM', '+55 19 99999-8888', 'f47ac10b-58cc-4372-a567-0e02b2c3d479', '(19) 3333-4444', '11999988850'];
 

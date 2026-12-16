@@ -1,7 +1,7 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  *
@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use GouveaTech\Brazil\Phone;
+use GouveaTech\BrazilianData\Phone;
 
 $contacts = [
     'Ana' => '(19) 99999-8888',

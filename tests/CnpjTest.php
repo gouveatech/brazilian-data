@@ -1,20 +1,20 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Tests;
+namespace GouveaTech\BrazilianData\Tests;
 
-use GouveaTech\Brazil\Cnpj;
-use GouveaTech\Brazil\Exception\BrazilException;
-use GouveaTech\Brazil\Exception\InvalidCnpjException;
-use GouveaTech\Brazil\Internal\Modulo11;
-use GouveaTech\Brazil\Reason;
+use GouveaTech\BrazilianData\Cnpj;
+use GouveaTech\BrazilianData\Exception\BrazilianDataException;
+use GouveaTech\BrazilianData\Exception\InvalidCnpjException;
+use GouveaTech\BrazilianData\Internal\Modulo11;
+use GouveaTech\BrazilianData\Reason;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -183,7 +183,7 @@ final class CnpjTest extends TestCase
             self::fail('No exception.');
         } catch (InvalidCnpjException $e) {
             self::assertSame($reason, $e->reason());
-            self::assertInstanceOf(BrazilException::class, $e);
+            self::assertInstanceOf(BrazilianDataException::class, $e);
             self::assertStringStartsWith('Invalid CNPJ: ', $e->getMessage());
         }
     }

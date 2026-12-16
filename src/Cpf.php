@@ -1,18 +1,18 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil;
+namespace GouveaTech\BrazilianData;
 
-use GouveaTech\Brazil\Exception\InvalidCpfException;
-use GouveaTech\Brazil\Internal\Input;
-use GouveaTech\Brazil\Internal\Modulo11;
+use GouveaTech\BrazilianData\Exception\InvalidCpfException;
+use GouveaTech\BrazilianData\Internal\Input;
+use GouveaTech\BrazilianData\Internal\Modulo11;
 
 /**
  * CPF (Cadastro de Pessoas Físicas): structure and check digits.

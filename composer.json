@@ -1,10 +1,10 @@
 {
-    "name": "gouveatech/brazil",
-    "description": "A lightweight, framework-agnostic PHP library for Brazilian data validation, normalization and formatting, including CPF, numeric and alphanumeric CNPJ, CEP, phone numbers and Pix key identification. Designed for predictable offline operation with zero runtime package dependencies.",
+    "name": "gouveatech/brazilian-data",
+    "description": "PHP library for validating, normalizing and formatting Brazilian data: CPF, numeric and alphanumeric CNPJ, postal codes (CEP), phone numbers and Pix keys. Zero runtime dependencies.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["brazil", "cpf", "cnpj", "cnpj-alfanumerico", "cep", "phone", "pix", "validation", "normalization", "formatting"],
-    "homepage": "https://github.com/gouveatech/brazil",
+    "keywords": ["brazil", "brazilian-data", "cpf", "cnpj", "cnpj-alfanumerico", "cep", "phone", "pix", "validation", "normalization", "formatting"],
+    "homepage": "https://github.com/gouveatech/brazilian-data",
     "authors": [
         {
             "name": "Angelo Gouvêa",
@@ -12,9 +12,9 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/gouveatech/brazil/issues",
-        "source": "https://github.com/gouveatech/brazil",
-        "security": "https://github.com/gouveatech/brazil/security/policy"
+        "issues": "https://github.com/gouveatech/brazilian-data/issues",
+        "source": "https://github.com/gouveatech/brazilian-data",
+        "security": "https://github.com/gouveatech/brazilian-data/security/policy"
     },
     "require": {
         "php": "^8.1"
@@ -25,12 +25,12 @@
     },
     "autoload": {
         "psr-4": {
-            "GouveaTech\\Brazil\\": "src/"
+            "GouveaTech\\BrazilianData\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "GouveaTech\\Brazil\\Tests\\": "tests/"
+            "GouveaTech\\BrazilianData\\Tests\\": "tests/"
         }
     },
     "config": {

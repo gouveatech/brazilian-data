@@ -1,9 +1,9 @@
-# GouveaTech Brazil
+# GouveaTech Brazilian Data
 
-[![CI](https://github.com/gouveatech/brazil/actions/workflows/ci.yml/badge.svg)](https://github.com/gouveatech/brazil/actions/workflows/ci.yml)
+[![CI](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml/badge.svg)](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Biblioteca PHP leve e independente de framework para validação, normalização e formatação de dados brasileiros: CPF, CNPJ numérico e alfanumérico, CEP, telefones e identificação de chaves Pix. Funciona offline, de forma previsível, sem nenhuma dependência de pacotes em tempo de execução.
+Biblioteca PHP para validar, normalizar e formatar dados brasileiros: CPF, CNPJ numérico e alfanumérico, CEP, telefones e chaves Pix. Nenhuma dependência em tempo de execução.
 
 [Read in English](README.md)
 
@@ -14,15 +14,20 @@ Biblioteca PHP leve e independente de framework para validação, normalização
 - Identificação de chaves Pix que informa ambiguidade em vez de adivinhar.
 - Mensagens de erro nunca contêm o documento, o telefone ou a chave verificada.
 
-> **Situação:** a série 0.1.x é pré-lançamento. A API ainda pode mudar antes da 1.0.
+> **Situação:** a série 0.2.x é pré-lançamento. A API ainda pode mudar antes da 1.0.
 
 > **Válido não é cadastrado.** CPF ou CNPJ aprovado é apenas matematicamente válido; CEP ou telefone aprovado é apenas estruturalmente válido; chave Pix aprovada apenas tem o formato correto. Nada disso comprova que o documento está inscrito ou regular na Receita Federal, que o endereço existe, que o telefone está ativo (ou tem WhatsApp), nem que a chave Pix existe ou pertence a alguém. Esta biblioteca não é produto oficial da Receita Federal, do Ministério da Fazenda, dos Correios, da Anatel nem do Banco Central do Brasil.
 
 ## Instalação
 
 ```bash
-composer require gouveatech/brazil
+composer require gouveatech/brazilian-data
 ```
+
+Até a versão 0.1.0 o pacote se chamava `gouveatech/brazil`, com o namespace `GouveaTech\Brazil`.
+Para migrar, exija `gouveatech/brazilian-data`, remova `gouveatech/brazil`, troque o namespace por
+`GouveaTech\BrazilianData` e `BrazilException` por `BrazilianDataException`. Nada mais mudou;
+veja o [changelog](CHANGELOG.md).
 
 ## Início rápido
 
@@ -31,11 +36,11 @@ composer require gouveatech/brazil
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Cep;
-use GouveaTech\Brazil\Cnpj;
-use GouveaTech\Brazil\Cpf;
-use GouveaTech\Brazil\Phone;
-use GouveaTech\Brazil\PixKey;
+use GouveaTech\BrazilianData\Cep;
+use GouveaTech\BrazilianData\Cnpj;
+use GouveaTech\BrazilianData\Cpf;
+use GouveaTech\BrazilianData\Phone;
+use GouveaTech\BrazilianData\PixKey;
 
 var_dump(Cpf::isValid('123.456.789-09'));
 echo Cnpj::format('12ABC34501DE35'), "\n";
@@ -87,7 +92,7 @@ de métodos próprios de cada componente.
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Cpf;
+use GouveaTech\BrazilianData\Cpf;
 
 $result = Cpf::validate('123.456.789-00');
 var_dump($result->isValid());
@@ -122,7 +127,7 @@ qualquer outra forma são recusados: a biblioteca nunca remove caracteres para e
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Cpf;
+use GouveaTech\BrazilianData\Cpf;
 
 foreach (['00000000191', '000.000.001-91', '111.111.111-11', '123.456.78909', '123 456 789 09', '191'] as $input) {
     $result = Cpf::validate($input);
@@ -157,7 +162,7 @@ esquerda preservados. CNPJ é texto, nunca inteiro.
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Cnpj;
+use GouveaTech\BrazilianData\Cnpj;
 
 // Exemplo oficial da Receita Federal (FAQ, pergunta 14).
 $cnpj = Cnpj::parse('12.ABC.345/01DE-35');
@@ -189,7 +194,7 @@ explicitamente `a`-`z` (ASCII) em maiúsculas:
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Cnpj;
+use GouveaTech\BrazilianData\Cnpj;
 
 echo Cnpj::validate('12abc34501de35')->reason()->value, "\n";
 echo Cnpj::normalize('12abc34501de35', acceptLowercase: true), "\n";
@@ -234,7 +239,7 @@ endereço está fora do escopo.
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Cep;
+use GouveaTech\BrazilianData\Cep;
 
 echo Cep::format('01310100'), "\n";
 echo Cep::normalize('01310-100'), "\n";
@@ -271,7 +276,7 @@ número; espaços ou hífens simples podem separar grupos de dígitos. Forma can
 | `019 3333-4444`, `0 21 19 99999-8888` (prefixo nacional, código de operadora), `00 55 …` | `unsupported_number`: código de operadora nunca vira parte do número |
 | `5519999998888` (55 sem `+`) | `invalid_format` |
 | `+1 202 555 0100` (outro país) | `unsupported_country` |
-| `0800 123 4567`, `0300…`, `0500…`, `0900…`, `190` | `unsupported_number` (não geográficos e serviços de utilidade pública ficam fora da 0.1) |
+| `0800 123 4567`, `0300…`, `0500…`, `0900…`, `190` | `unsupported_number` (não geográficos e serviços de utilidade pública ficam fora da 0.2) |
 | `… ramal 21`, `… x21`, `;ext=21`, `#21` (ramais), letras, pontos | `invalid_character` |
 | `19 9999-8888` (celular antigo de 8 dígitos) | `invalid_subscriber_number` |
 
@@ -280,7 +285,7 @@ número; espaços ou hífens simples podem separar grupos de dígitos. Forma can
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Phone;
+use GouveaTech\BrazilianData\Phone;
 
 $phone = Phone::parse('+55 (19) 99999-8888');
 echo $phone->e164(), "\n";
@@ -331,7 +336,7 @@ armazena (Manual Operacional do DICT 8.5):
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\PixKey;
+use GouveaTech\BrazilianData\PixKey;
 
 foreach (['123.456.789-09', '12ABC34501DE35', 'Pix@Example.COM', '(19) 99999-8888', 'F47AC10B-58CC-4372-A567-0E02B2C3D479'] as $input) {
     $key = PixKey::parse($input);
@@ -376,9 +381,9 @@ resultado é ambíguo.
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Exception\AmbiguousPixKeyException;
-use GouveaTech\Brazil\PixKey;
-use GouveaTech\Brazil\PixKeyType;
+use GouveaTech\BrazilianData\Exception\AmbiguousPixKeyException;
+use GouveaTech\BrazilianData\PixKey;
+use GouveaTech\BrazilianData\PixKeyType;
 
 $identification = PixKey::identify('11999988850');
 var_dump($identification->isAmbiguous());
@@ -445,7 +450,7 @@ sempre preservados.
 `parse()`, `normalize()` e `format()` lançam `InvalidCpfException`, `InvalidCnpjException`,
 `InvalidCepException`, `InvalidPhoneException` ou `InvalidPixKeyException`; chave Pix ambígua lança
 `AmbiguousPixKeyException` (subclasse de `InvalidPixKeyException`, com `types()`). Todas estendem
-`InvalidValueException`, que estende `\InvalidArgumentException` e implementa `BrazilException`.
+`InvalidValueException`, que estende `\InvalidArgumentException` e implementa `BrazilianDataException`.
 `reason()` devolve um `Reason`; a mensagem é genérica, em inglês (`Invalid CPF: The check digits
 are not valid.`), e **nunca contém a entrada**. `validate()`, `isValid()`, `tryParse()` e
 `identify()` nunca lançam exceção.
@@ -464,18 +469,18 @@ Cada `Reason` tem um valor textual estável e pertence a um `ErrorKind`:
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Exception\BrazilException;
-use GouveaTech\Brazil\Phone;
+use GouveaTech\BrazilianData\Exception\BrazilianDataException;
+use GouveaTech\BrazilianData\Phone;
 
 try {
     Phone::parse('0800 123 4567');
-} catch (BrazilException $e) {
+} catch (BrazilianDataException $e) {
     echo get_class($e), "\n", $e->getMessage(), "\n", $e->reason()->value, ' / ', $e->reason()->kind()->value, "\n";
 }
 ```
 
 ```text
-GouveaTech\Brazil\Exception\InvalidPhoneException
+GouveaTech\BrazilianData\Exception\InvalidPhoneException
 Invalid phone number: This kind of phone number is not supported.
 unsupported_number / unsupported
 ```
@@ -495,8 +500,8 @@ Exemplos executáveis, com a saída esperada, em [examples/](examples/):
 
 require __DIR__ . '/vendor/autoload.php';
 
-use GouveaTech\Brazil\Cnpj;
-use GouveaTech\Brazil\Cpf;
+use GouveaTech\BrazilianData\Cnpj;
+use GouveaTech\BrazilianData\Cpf;
 
 // Armazene a forma canônica (CHAR(11) para CPF, CHAR(14) para CNPJ, nunca coluna inteira).
 $document = '12.ABC.345/01DE-35';
@@ -517,7 +522,7 @@ echo $canonical ?? 'inválido', "\n";
 - CEP: só estrutura; nenhuma busca de endereço.
 - Telefones: só números brasileiros; números não geográficos (0800, 0300, 0500, 0900), serviços de
   utilidade pública (190...), números do SCM iniciados por 6, números de 9 dígitos iniciados por 7,
-  números por satélite e ramais não são suportados na 0.1. A lista de DDDs segue os dados da Anatel
+  números por satélite e ramais não são suportados na 0.2. A lista de DDDs segue os dados da Anatel
   de 14/12/2026 e precisará de atualização se a Anatel a alterar.
 - Pix: só estrutura; nenhuma consulta ao DICT. A regra de e-mail é exatamente a expressão da API do
   DICT, que também aceita domínio sem ponto.

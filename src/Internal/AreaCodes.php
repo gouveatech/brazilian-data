@@ -1,14 +1,14 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Internal;
+namespace GouveaTech\BrazilianData\Internal;
 
 /**
  * The 67 Códigos Nacionais (area codes, "DDD") in use, from Anatel's Plano Geral de Códigos

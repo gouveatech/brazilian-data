@@ -1,14 +1,14 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil;
+namespace GouveaTech\BrazilianData;
 
 /**
  * The Pix key types of the Banco Central's DICT. The values are the DICT key type names.

@@ -1,17 +1,17 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil;
+namespace GouveaTech\BrazilianData;
 
-use GouveaTech\Brazil\Exception\InvalidCepException;
-use GouveaTech\Brazil\Internal\Input;
+use GouveaTech\BrazilianData\Exception\InvalidCepException;
+use GouveaTech\BrazilianData\Internal\Input;
 
 /**
  * CEP (Código de Endereçamento Postal): eight digits, presented as 00000-000 (Correios).

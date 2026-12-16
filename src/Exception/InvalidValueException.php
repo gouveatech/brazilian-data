@@ -1,22 +1,22 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Exception;
+namespace GouveaTech\BrazilianData\Exception;
 
-use GouveaTech\Brazil\Reason;
+use GouveaTech\BrazilianData\Reason;
 
 /**
  * Thrown by parse(), normalize() and format() when the input is refused. The message names the
  * kind of value and the reason, never the value itself.
  */
-abstract class InvalidValueException extends \InvalidArgumentException implements BrazilException
+abstract class InvalidValueException extends \InvalidArgumentException implements BrazilianDataException
 {
     private readonly Reason $reason;
 

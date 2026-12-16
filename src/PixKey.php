@@ -1,18 +1,18 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil;
+namespace GouveaTech\BrazilianData;
 
-use GouveaTech\Brazil\Exception\AmbiguousPixKeyException;
-use GouveaTech\Brazil\Exception\InvalidPixKeyException;
-use GouveaTech\Brazil\Internal\Input;
+use GouveaTech\BrazilianData\Exception\AmbiguousPixKeyException;
+use GouveaTech\BrazilianData\Exception\InvalidPixKeyException;
+use GouveaTech\BrazilianData\Internal\Input;
 
 /**
  * Structural identification and validation of Pix keys, in the format the Banco Central's DICT

@@ -1,17 +1,17 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Exception;
+namespace GouveaTech\BrazilianData\Exception;
 
-use GouveaTech\Brazil\PixKeyType;
-use GouveaTech\Brazil\Reason;
+use GouveaTech\BrazilianData\PixKeyType;
+use GouveaTech\BrazilianData\Reason;
 
 /**
  * Thrown by PixKey::parse() without a type when the input is a valid key of more than one type

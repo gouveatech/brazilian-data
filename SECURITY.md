@@ -4,7 +4,8 @@
 
 | Version | Supported |
 |---|---|
-| 0.1.x | yes |
+| 0.2.x (`gouveatech/brazilian-data`) | yes |
+| 0.1.x (`gouveatech/brazil`, renamed) | no: upgrade to 0.2 |
 
 ## Reporting a vulnerability
 

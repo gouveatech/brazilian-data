@@ -1,7 +1,7 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  *
@@ -14,9 +14,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use GouveaTech\Brazil\Cep;
-use GouveaTech\Brazil\Cnpj;
-use GouveaTech\Brazil\Cpf;
+use GouveaTech\BrazilianData\Cep;
+use GouveaTech\BrazilianData\Cnpj;
+use GouveaTech\BrazilianData\Cpf;
 
 function buyerDocument(string $input): string
 {

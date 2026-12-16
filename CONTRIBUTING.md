@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve GouveaTech Brazil. Issues and pull requests are welcome, in English or Portuguese.
+Thank you for helping improve GouveaTech Brazilian Data. Issues and pull requests are welcome, in English or Portuguese.
 
 ## Ground rules
 

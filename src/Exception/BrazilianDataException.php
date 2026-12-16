@@ -1,18 +1,18 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Exception;
+namespace GouveaTech\BrazilianData\Exception;
 
 /**
  * Implemented by every exception thrown by this library.
  */
-interface BrazilException extends \Throwable
+interface BrazilianDataException extends \Throwable
 {
 }

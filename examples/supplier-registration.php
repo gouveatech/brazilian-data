@@ -1,7 +1,7 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  *
@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use GouveaTech\Brazil\Cnpj;
+use GouveaTech\BrazilianData\Cnpj;
 
 $rows = ['12.345.678/0001-95', '12.345.678/000A-08', '12abc34501de35', '12ABC34501DE35', 'AA345678000329'];
 

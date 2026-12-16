@@ -1,18 +1,18 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil;
+namespace GouveaTech\BrazilianData;
 
-use GouveaTech\Brazil\Exception\InvalidCnpjException;
-use GouveaTech\Brazil\Internal\Input;
-use GouveaTech\Brazil\Internal\Modulo11;
+use GouveaTech\BrazilianData\Exception\InvalidCnpjException;
+use GouveaTech\BrazilianData\Internal\Input;
+use GouveaTech\BrazilianData\Internal\Modulo11;
 
 /**
  * CNPJ (Cadastro Nacional da Pessoa Jurídica), numeric and alphanumeric, in one component.

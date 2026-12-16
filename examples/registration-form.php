@@ -1,7 +1,7 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  *
@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use GouveaTech\Brazil\Cep;
-use GouveaTech\Brazil\Cpf;
-use GouveaTech\Brazil\Phone;
+use GouveaTech\BrazilianData\Cep;
+use GouveaTech\BrazilianData\Cpf;
+use GouveaTech\BrazilianData\Phone;
 
 $submissions = [
     ['cpf' => '123.456.789-09', 'phone' => '(19) 99999-8888', 'cep' => '01310-100'],

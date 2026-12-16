@@ -4,9 +4,28 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/). Before 1.0, a minor version may change the API.
 
+## [0.2.0] - 2026-12-16
+
+The library is renamed **GouveaTech Brazilian Data**. Validation rules, algorithms and results
+are unchanged.
+
+### Changed
+
+- **Breaking:** the Composer package is now `gouveatech/brazilian-data` (was `gouveatech/brazil`).
+- **Breaking:** the namespace is now `GouveaTech\BrazilianData` (was `GouveaTech\Brazil`).
+- **Breaking:** the exception interface `BrazilException` is now `BrazilianDataException`.
+- The repository moved to https://github.com/gouveatech/brazilian-data; the old address
+  redirects. Tag `v0.1.0` is kept and still installs `gouveatech/brazil`.
+
+### Migration
+
+Require `gouveatech/brazilian-data`, remove `gouveatech/brazil`, then replace
+`GouveaTech\Brazil\` with `GouveaTech\BrazilianData\` and `BrazilException` with
+`BrazilianDataException`.
+
 ## [0.1.0] - 2026-12-16
 
-First public pre-release.
+First public pre-release, published as `gouveatech/brazil` (namespace `GouveaTech\Brazil`).
 
 ### Added
 
@@ -37,4 +56,5 @@ First public pre-release.
 - No network, file system, logging, telemetry or global state; no locale dependence.
 - Exception messages never contain the input; public methods mark it `#[\SensitiveParameter]`.
 
-[0.1.0]: https://github.com/gouveatech/brazil/releases/tag/v0.1.0
+[0.2.0]: https://github.com/gouveatech/brazilian-data/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/gouveatech/brazilian-data/releases/tag/v0.1.0

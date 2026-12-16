@@ -8,7 +8,7 @@
          failOnSkipped="true"
          beStrictAboutOutputDuringTests="true">
     <testsuites>
-        <testsuite name="GouveaTech Brazil">
+        <testsuite name="GouveaTech Brazilian Data">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

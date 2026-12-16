@@ -1,20 +1,20 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Tests;
+namespace GouveaTech\BrazilianData\Tests;
 
-use GouveaTech\Brazil\Exception\BrazilException;
-use GouveaTech\Brazil\Exception\InvalidPhoneException;
-use GouveaTech\Brazil\Phone;
-use GouveaTech\Brazil\PhoneType;
-use GouveaTech\Brazil\Reason;
+use GouveaTech\BrazilianData\Exception\BrazilianDataException;
+use GouveaTech\BrazilianData\Exception\InvalidPhoneException;
+use GouveaTech\BrazilianData\Phone;
+use GouveaTech\BrazilianData\PhoneType;
+use GouveaTech\BrazilianData\Reason;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -195,7 +195,7 @@ final class PhoneTest extends TestCase
             self::fail('No exception.');
         } catch (InvalidPhoneException $e) {
             self::assertSame($reason, $e->reason());
-            self::assertInstanceOf(BrazilException::class, $e);
+            self::assertInstanceOf(BrazilianDataException::class, $e);
             self::assertStringStartsWith('Invalid phone number: ', $e->getMessage());
         }
     }

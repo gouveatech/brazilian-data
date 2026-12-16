@@ -1,14 +1,14 @@
 <?php
 
 /*
- * GouveaTech Brazil
+ * GouveaTech Brazilian Data
  * Copyright (c) 2026 Angelo Gouvêa
  * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
 
-namespace GouveaTech\Brazil\Internal;
+namespace GouveaTech\BrazilianData\Internal;
 
 /**
  * Module 11 check digit, as used by the CPF and the CNPJ.
