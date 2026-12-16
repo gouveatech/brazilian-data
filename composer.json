@@ -1,0 +1,43 @@
+{
+    "name": "gouveatech/brazil",
+    "description": "A lightweight, framework-agnostic PHP library for Brazilian data validation, normalization and formatting, including CPF, numeric and alphanumeric CNPJ, CEP, phone numbers and Pix key identification. Designed for predictable offline operation with zero runtime package dependencies.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["brazil", "cpf", "cnpj", "cnpj-alfanumerico", "cep", "phone", "pix", "validation", "normalization", "formatting"],
+    "homepage": "https://github.com/gouveatech/brazil",
+    "authors": [
+        {
+            "name": "Angelo Gouvêa",
+            "homepage": "https://github.com/gouveatech"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/gouveatech/brazil/issues",
+        "source": "https://github.com/gouveatech/brazil",
+        "security": "https://github.com/gouveatech/brazil/security/policy"
+    },
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GouveaTech\\Brazil\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GouveaTech\\Brazil\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    }
+}
