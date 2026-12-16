@@ -159,6 +159,16 @@ final class SecurityTest extends TestCase
         }
     }
 
+    public function testSourceUsesNoExtensionBeyondTheCore(): void
+    {
+        // ctype, mbstring, iconv and intl are never used, so the library runs on a bare PHP
+        // (ctype and iconv are compiled in on some builds; CI checks a PHP without mbstring and intl).
+        $extensionCalls = '/\b(ctype_\w+|mb_\w+|iconv\w*|grapheme_\w+|idn_to_\w+|normalizer_\w+|transliterator_\w+)\s*\(|\b(Normalizer|Transliterator|Collator|NumberFormatter|IntlChar|Spoofchecker)\b/';
+        foreach (self::sourceFiles() as $file) {
+            self::assertDoesNotMatchRegularExpression($extensionCalls, (string) file_get_contents($file), $file);
+        }
+    }
+
     public function testSourceHasNoIoNetworkLoggingOrFloats(): void
     {
         $forbidden = '/\b(curl_\w+|fsockopen|stream_socket_\w+|file_get_contents|file_put_contents|fopen|fwrite|error_log|syslog|mail|exec|shell_exec|system|passthru|proc_open|popen|getenv|putenv|setlocale|ini_set|mt_rand|rand|random_\w+|floatval|round|intval|eval)\s*\(|\(float\)|\$_(GET|POST|SERVER|COOKIE|ENV|REQUEST)\b|static\s+\$/';

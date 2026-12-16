@@ -27,7 +27,9 @@ foreach ($examples as $path) {
         $failures++;
         continue;
     }
-    $process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', $path], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    // Started with "php -n" (no ini file): run the examples the same way.
+    $noIni = php_ini_loaded_file() === false ? ['-n'] : [];
+    $process = proc_open([PHP_BINARY, ...$noIni, '-d', 'error_reporting=-1', $path], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     if (!is_resource($process)) {
         fwrite(STDERR, basename($path) . ": could not start PHP\n");
         exit(1);

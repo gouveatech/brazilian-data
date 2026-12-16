@@ -59,7 +59,7 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
 
   minimal-php:
-    name: PHP 8.5 without ctype, mbstring, intl and iconv
+    name: PHP 8.5 without ini file (no mbstring or intl)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -71,14 +71,13 @@ jobs:
           php-version: "8.5"
           coverage: none
           tools: composer:v2
-          extensions: ":ctype, :mbstring, :intl, :iconv"
-      - name: Autoloader only (the library has no dependencies; PHPUnit itself needs more extensions)
+      - name: Autoloader only (Composer itself needs iconv or mbstring; the library does not)
         run: composer dump-autoload --no-interaction
-      - name: The extensions must be missing
+      - name: Without an ini file, the extensions must be missing
         run: |
-          php -r 'foreach (["ctype", "mbstring", "intl", "iconv"] as $e) { if (extension_loaded($e)) { fwrite(STDERR, "$e loaded\n"); exit(1); } }'
+          php -n -r 'echo implode(", ", get_loaded_extensions()), "\n"; foreach (["mbstring", "intl"] as $e) { if (extension_loaded($e)) { fwrite(STDERR, "$e loaded\n"); exit(1); } }'
       - name: Examples run and match without those extensions
-        run: php tests/run-examples.php
+        run: php -n tests/run-examples.php
 
   audit:
     name: GouveaTech Code Audit
