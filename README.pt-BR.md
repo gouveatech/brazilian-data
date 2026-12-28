@@ -1,7 +1,7 @@
 # GouveaTech Brazilian Data
 
 [![CI](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml/badge.svg)](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml)
-[![Licença: MIT](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
+[![Licença: source-available](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 
 Biblioteca PHP para validar, normalizar e formatar dados brasileiros: CPF, CNPJ numérico e alfanumérico, CEP, telefones e chaves Pix. Nenhuma dependência em tempo de execução.
 
@@ -14,7 +14,7 @@ Biblioteca PHP para validar, normalizar e formatar dados brasileiros: CPF, CNPJ 
 - Identificação de chaves Pix que informa ambiguidade em vez de adivinhar.
 - Mensagens de erro nunca contêm o documento, o telefone ou a chave verificada.
 
-> **Situação:** a série 0.2.x é pré-lançamento. A API ainda pode mudar antes da 1.0.
+> **Situação:** a série 0.3.x é a atual estável. O pacote continua pré-1.0, então uma futura versão minor poderá mudar a API.
 
 > **Válido não é cadastrado.** CPF ou CNPJ aprovado é apenas matematicamente válido; CEP ou telefone aprovado é apenas estruturalmente válido; chave Pix aprovada apenas tem o formato correto. Nada disso comprova que o documento está inscrito ou regular na Receita Federal, que o endereço existe, que o telefone está ativo (ou tem WhatsApp), nem que a chave Pix existe ou pertence a alguém. Esta biblioteca não é produto oficial da Receita Federal, do Ministério da Fazenda, dos Correios, da Anatel nem do Banco Central do Brasil.
 

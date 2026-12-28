@@ -1,7 +1,7 @@
 # GouveaTech Brazilian Data
 
 [![CI](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml/badge.svg)](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
+[![License: source-available](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 
 PHP library for validating, normalizing and formatting Brazilian data: CPF, numeric and alphanumeric CNPJ, postal codes (CEP), phone numbers and Pix keys. Zero runtime dependencies.
 
@@ -14,7 +14,7 @@ PHP library for validating, normalizing and formatting Brazilian data: CPF, nume
 - Pix key identification that reports ambiguity instead of guessing.
 - Error messages never contain the document, phone number or key that was checked.
 
-> **Status:** 0.2.x is a pre-release. The API may still change before 1.0.
+> **Status:** 0.3.x is the current stable series. The package remains pre-1.0, so a future minor release may change the API.
 
 > **Valid is not registered.** A CPF or CNPJ that passes is only mathematically valid; a CEP or phone number that passes is only structurally valid; a Pix key that passes only has the right format. None of this proves that the document is registered or regular at the Receita Federal, that the address exists, that the phone is in service (or has WhatsApp), or that the Pix key exists and belongs to anyone. This library is not an official product of the Receita Federal, the Ministério da Fazenda, the Correios, Anatel or the Banco Central do Brasil.
 
