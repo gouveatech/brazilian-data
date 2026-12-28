@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/). Before 1.0, a minor version may change the API.
 
+## 0.3.2 - 2026-12-28
+
+- `LICENSE` now names this release among the versions it applies to. The license terms are unchanged.
+- PHP code, APIs and behavior are unchanged.
+
 ## 0.3.1 - 2026-12-28
 
 - Correct the English and Portuguese README release status and license badges for the source-available 0.3 series.
