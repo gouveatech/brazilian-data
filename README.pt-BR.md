@@ -1,7 +1,7 @@
 # GouveaTech Brazilian Data
 
 [![CI](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml/badge.svg)](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml)
-[![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Licença: MIT](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 
 Biblioteca PHP para validar, normalizar e formatar dados brasileiros: CPF, CNPJ numérico e alfanumérico, CEP, telefones e chaves Pix. Nenhuma dependência em tempo de execução.
 
@@ -548,4 +548,4 @@ Central (Manual Operacional do DICT 8.5 e API do DICT), Anatel (PGCN, Resoluçõ
 
 ## Licença
 
-MIT. Veja [LICENSE](LICENSE).
+O release 0.3.0 é source-available sob a licença MIT, a Commons Clause 1.0 e o adendo GouveaTech de integração comercial e atribuição 1.0. Permite uso, estudo, modificação, redistribuição gratuita e integração em software comercial e SaaS pago com funcionalidade independente substancial, inclusive quando a biblioteca contribui substancialmente para o valor do produto. Continua restrita a venda ou hospedagem da própria biblioteca ou de pacote renomeado ou alterado superficialmente que seja essencialmente equivalente. Preserve os avisos originais e identifique corretamente a autoria. O release v0.2.0 continua sob os termos originais. Esta não é uma licença Open Source aprovada pela OSI. Consulte [LICENSE](LICENSE).

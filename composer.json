@@ -2,7 +2,7 @@
     "name": "gouveatech/brazilian-data",
     "description": "PHP library for validating, normalizing and formatting Brazilian data: CPF, numeric and alphanumeric CNPJ, postal codes (CEP), phone numbers and Pix keys. Zero runtime dependencies.",
     "type": "library",
-    "license": "MIT",
+    "license": "(MIT AND LicenseRef-GouveaTech-Source-Available-1.0)",
     "keywords": ["brazil", "brazilian-data", "cpf", "cnpj", "cnpj-alfanumerico", "cep", "phone", "pix", "validation", "normalization", "formatting"],
     "homepage": "https://github.com/gouveatech/brazilian-data",
     "authors": [

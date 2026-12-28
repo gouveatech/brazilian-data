@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/). Before 1.0, a minor version may change the API.
 
+## 0.3.0 - 2026-12-27
+
+- Apply the approved GouveaTech source-available license terms. The published v0.2.0 release remains under its original terms.
+- No PHP API or runtime requirements changed.
+
 ## [0.2.0] - 2026-12-16
 
 The library is renamed **GouveaTech Brazilian Data**. Validation rules, algorithms and results

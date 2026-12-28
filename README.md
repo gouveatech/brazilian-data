@@ -1,7 +1,7 @@
 # GouveaTech Brazilian Data
 
 [![CI](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml/badge.svg)](https://github.com/gouveatech/brazilian-data/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 
 PHP library for validating, normalizing and formatting Brazilian data: CPF, numeric and alphanumeric CNPJ, postal codes (CEP), phone numbers and Pix keys. Zero runtime dependencies.
 
@@ -546,4 +546,4 @@ Central (Manual Operacional do DICT 8.5 and DICT API), Anatel (PGCN, Resolutions
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Version 0.3.0 is source-available under the MIT License, Commons Clause 1.0 and GouveaTech Commercial Integration and Attribution Addendum 1.0. It permits free use, study, modification, redistribution and integration into commercial software and paid SaaS products with substantial independent functionality, including where the package contributes substantially to product value. Selling or hosting the Software itself, or a substantially equivalent renamed or mechanically modified package, remains restricted. Preserve original notices and identify authorship accurately. The published v0.2.0 release remains under its original terms. This is not an OSI-approved Open Source license. See [LICENSE](LICENSE).
